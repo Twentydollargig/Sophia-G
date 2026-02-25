@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fiverr Pro Services | Top Freelancers</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --primary-green: #1dbf73;
+            --dark-green: #19a463;
+            --bg-dark: #0d0c22;
+            --bg-card: #1c1c2e;
+            --text-white: #ffffff;
+            --text-gray: #b5b6ba;
+            --border-color: rgba(255,255,255,0.1);
+            --nav-height: 70px;
+        }
+
+        /* --- RESET & GLOBAL --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: calc(var(--nav-height) + 20px); 
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-padding { padding: 80px 0; }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-gray);
+        }
+
+        .highlight { color: var(--primary-green); }
+
+        /* --- NAVBAR --- */
+        nav {
+            height: var(--nav-height);
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(13, 12, 34, 0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo-icon {
+            width: 35px;
+            height: 35px;
+            background: var(--primary-green);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 0; 
+            overflow: hidden;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            color: var(--text-gray);
+            font-weight: 500;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--primary-green);
+        }
+
+        .nav-cta-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-btn {
+            padding: 10px 20px;
+            background: transparent;
+            border: 1px solid var(--text-white);
+            color: var(--text-white);
+            border-radius: 4px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .nav-btn:hover {
+            background: var(--text-white);
+            color: var(--bg-dark);
+        }
+
+        /* --- MOBILE MENU --- */
+        .mobile-menu-btn {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-white);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding-top: calc(var(--nav-height) + 60px); 
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero-text p {
+            color: var(--text-gray);
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+        }
+
+        .cta-btn {
+            padding: 15px 35px;
+            background: var(--primary-green);
+            color: white;
+            font-weight: 600;
+            border-radius: 4px;
+            display: inline-block;
+            box-shadow: 0 5px 15px rgba(29, 191, 115, 0.3);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            background: var(--dark-green);
+            transform: translateY(-2px);
+        }
+
+        .hero-img {
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: 20px 20px 60px rgba(0,0,0,0.5);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* --- NEW: HIGHLIGHT SECTION (Inserted between Hero & Marquee) --- */
+        .custom-highlight-section {
+            padding: 40px 0 60px 0;
+            background: var(--bg-dark);
+        }
+
+        .highlight-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .highlight-text h2 {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .highlight-text p {
+            color: var(--text-gray);
+            margin-top: 10px;
+        }
+
+        .highlight-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .h-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 30px 20px;
+            border-radius: 12px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .h-card:hover {
+            border-color: var(--primary-green);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(29, 191, 115, 0.15);
+        }
+
+        .h-card i {
+            font-size: 2.2rem;
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .h-card h4 {
+            margin: 0;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            font-weight: 600;
+        }
+
+        /* --- UPDATED: AUTO ROTATING MARQUEE (Thinner & Sleeker) --- */
+        .marquee-section {
+            background: var(--bg-card);
+            /* Reduced padding for thinner height */
+            padding: 10px 0; 
+            overflow: hidden;
+            position: relative;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .marquee-wrapper {
+            display: flex;
+            width: fit-content;
+            animation: scroll 25s linear infinite;
+        }
+
+        .marquee-wrapper:hover {
+            animation-play-state: paused; 
+        }
+
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            /* Reduced padding and font size for sleek look */
+            padding: 0 25px;
+            font-size: 0.9rem; 
+            font-weight: 600;
+            color: var(--text-white);
+            border-right: 1px solid rgba(255,255,255,0.1);
+            white-space: nowrap;
+        }
+
+        .marquee-item i {
+            color: var(--primary-green);
+            font-size: 0.9rem; /* Icon size adjusted to text */
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- HOW IT WORKS SECTION --- */
+        .how-it-works {
+            padding: 80px 0;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .steps-container {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            margin-top: 40px;
+        }
+
+        /* Connecting Line */
+        .steps-container::before {
+            content: '';
+            position: absolute;
+            top: 40px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: var(--border-color);
+            z-index: 0;
+        }
+
+        .step-card {
+            background: var(--bg-dark);
+            width: 30%;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            transition: 0.3s;
+        }
+
+        .step-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-green);
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: -55px auto 20px; 
+            box-shadow: 0 0 0 8px var(--bg-dark); 
+        }
+
+        .step-card h3 {
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .step-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+        }
+
+        /* --- WHY CHOOSE ME --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-green);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary-green);
+        }
+
+        /* --- PRICING / PACKAGES --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .price-card {
+            background: var(--bg-card);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .price-card.popular {
+            border: 2px solid var(--primary-green);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+
+        .badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-green);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .price-header h3 { font-size: 1.5rem; margin-bottom: 10px; }
+        .price { font-size: 2.5rem; font-weight: 700; margin-bottom: 20px; }
+        .price span { font-size: 1rem; color: var(--text-gray); font-weight: 400; }
+        
+        .features-list li {
+            margin-bottom: 15px;
+            color: var(--text-gray);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .features-list li::before { content: '✓'; color: var(--primary-green); }
+
+        .price-btn {
+            margin-top: auto;
+            padding: 12px;
+            background: rgba(255,255,255,0.1);
+            text-align: center;
+            border-radius: 6px;
+            font-weight: 600;
+            display: block;
+        }
+        .price-card.popular .price-btn { background: var(--primary-green); color: white; }
+
+        /* --- REVIEWS --- */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--bg-card);
+            padding: 30px;
+            border-radius: 12px;
+        }
+        
+        /* NEW CSS FOR REVIEW SCREENSHOT */
+        .review-screenshot {
+            width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stars { color: #FFD700; margin-bottom: 15px; }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            margin-top: 20px;
+            gap: 15px;
+        }
+
+        .user-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: #333;
+        }
+
+        /* --- 6 IMAGES GIG SECTION --- */
+        #Portfolio {
+            /* ADDED: Large gap between Reviews and Portfolio */
+            margin-top: 80px; 
+        }
+
+        .gigs-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .gig-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            border: 1px solid var(--border-color);
+            
+            opacity: 0;
+            transform: translateY(60px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out, box-shadow 0.3s ease;
+        }
+
+        .gig-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gig-card:hover {
+            transform: scale(1.03) translateY(-5px) !important;
+            box-shadow: 0 20px 40px rgba(29, 191, 115, 0.2);
+            border-color: var(--primary-green);
+            z-index: 10;
+        }
+
+        .gig-img {
+            width: 100%;
+            height: 250px; 
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+        
+        .gig-card:hover .gig-img {
+            transform: scale(1.1);
+        }
+
+        /* --- VIEW LARGE OVERLAY --- */
+        .view-large-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 5;
+            pointer-events: none;
+        }
+
+        .gig-card:hover .view-large-overlay {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .view-large-overlay a {
+            color: var(--text-white);
+            border: 2px solid var(--text-white);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: 0.3s;
+            background: transparent;
+            z-index: 6;
+            position: relative;
+        }
+
+        .view-large-overlay a:hover {
+            background: var(--text-white);
+            color: var(--bg-dark);
+        }
+
+        /* --- FAQ SECTION --- */
+        .faq-item {
+            background: var(--bg-card);
+            margin-bottom: 15px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        .faq-item summary {
+            padding: 20px;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none;
+        }
+
+        .faq-item summary::-webkit-details-marker { display: none; }
+
+        .faq-item summary::after {
+            content: '+';
+            font-size: 1.5rem;
+            color: var(--primary-green);
+        }
+
+        .faq-item[open] summary::after { content: '-'; }
+
+        .faq-content {
+            padding: 0 20px 20px;
+            color: var(--text-gray);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 10px;
+            padding-top: 10px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #05050a;
+            padding: 60px 0 30px;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .footer-cta {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            padding: 40px;
+            background: rgba(255,255,255,0.03);
+            border-radius: 20px;
+        }
+
+        .footer-cta h2 { font-size: 2rem; margin-bottom: 20px; }
+        
+        .copyright { color: #555; font-size: 0.9rem; }
+
+        /* --- GENERAL FADE UP --- */
+        .fade-up { opacity: 0; transform: translateY(30px); transition: 0.8s ease-out; }
+        .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+        /* --- POPUP NOTIFICATION --- */
+        .toast-container {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 9999;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        }
+
+        .toast {
+            background: white;
+            color: #333;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            min-width: 300px;
+            border-left: 5px solid var(--primary-green);
+        }
+
+        .toast-icon {
+            font-size: 24px;
+        }
+
+        .toast-content h4 {
+            margin-bottom: 5px;
+            color: #000;
+        }
+
+        .toast-content p {
+            font-size: 14px;
+            color: #666;
+            margin: 0;
+        }
+
+        .close-toast {
+            margin-left: auto;
+            cursor: pointer;
+            font-size: 20px;
+            color: #999;
+            z-index: 10;
+            position: relative;
+        }
+
+        .toast-container.show {
+            transform: translateX(0);
+        }
+
+        /* --- RESPONSIVE FOR POPUP --- */
+        @media (max-width: 768px) {
+            .toast-container {
+                left: 50%;
+                right: auto;
+                transform: translate(-50%, 150%);
+                bottom: 20px;
+                width: 90%;
+            }
+
+            .toast-container.show {
+                transform: translate(-50%, 0);
+            }
+        }
+
+        /* --- RESPONSIVE GENERAL --- */
+        @media (max-width: 900px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                background: var(--bg-dark);
+                padding: 20px;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.5);
+                border-top: 1px solid var(--border-color);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-menu-btn {
+                display: block;
+            }
+
+            .nav-cta-container {
+                display: none;
+            }
+
+            /* Responsive Steps */
+            .steps-container {
+                flex-direction: column;
+                gap: 40px;
+            }
+            .steps-container::before {
+                width: 2px;
+                height: 100%;
+                left: 50%;
+                top: 0;
+            }
+            .step-card {
+                width: 100%;
+            }
+            .step-number {
+                margin: 0 auto 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-text h1 { font-size: 2.5rem; }
+            .hero-img { margin-top: 30px; }
+            .price-card.popular { transform: scale(1); }
+            .gigs-grid { grid-template-columns: 1fr; }
+            nav { justify-content: space-between; }
+            
+            #Portfolio {
+                margin-top: 40px; /* Adjusted gap for mobile */
+            }
+
+            .marquee-item {
+                font-size: 0.8rem;
+                padding: 0 15px;
+            }
+            
+            /* Responsive for Highlight Section */
+            .highlight-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                text-align: center;
+            }
+            .highlight-cards {
+                grid-template-columns: 1fr; /* Stack cards on mobile */
+                max-width: 400px;
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo-area" onclick="window.scrollTo(0,0)">
+            <div class="logo-icon">
+                <img src="https://i.ibb.co/YTkHpdt2/avatar.webp" alt="Bojan Logo" style="width:100%; height:100%; object-fit:cover; border-radius:50%;">
+            </div>
+            <span>Sophia G</span>
+        </div>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home" onclick="toggleMenu()">Home</a></li>
+            <li><a href="#how-it-works" onclick="toggleMenu()">How It Works</a></li>
+            <li><a href="#features" onclick="toggleMenu()">Why Us</a></li>
+            <li><a href="#pricing" onclick="toggleMenu()">Pricing</a></li>
+            <li><a href="#reviews" onclick="toggleMenu()">Reviews</a></li>
+            <li><a href="#Portfolio" onclick="toggleMenu()">Portfolio</a></li>
+        </ul>
+
+        <div class="nav-cta-container">
+            <button class="nav-btn" onclick="document.getElementById('footer-cta').scrollIntoView()">Get Started</button>
+        </div>
+
+        <div class="mobile-menu-btn" onclick="toggleMenu()">
+            <i class="fa-solid fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text fade-up">
+                    <h1>I will do <span class="highlight">clean, minimalist, elegant, and luxury</span> premium business logo design</h1>
+                    <p>Whether you're a startup, small business, or established brand seeking a fresh identity, I'm here to bring your vision to life.</p>
+                    <a href="https://go.fiverr.com/visit/?bta=891044&brand=fiverrcpa&utm_campaign=sophiag&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fsophia_gadh%252Fdo-clean-minimalist-elegant-and-luxury-premium-business-logo-design%253Fcontext_referrer%253Dsearch_gigs_with_recommendations_row_1%2526source%253Dmain_banner%2526ref_ctx_id%253D81e07ea7a68743d58be19a7e51dde85b%2526pckg_id%253D1%2526pos%253D7%2526context_type%253Dauto%2526funnel%253D81e07ea7a68743d58be19a7e51dde85b%2526seller_online%253Dtrue%2526imp_id%253Da41d2a3d-1264-450f-9a68-d31870fa4cb2" class="cta-btn">Check Portfolio</a>
+                </div>
+                <div class="hero-image fade-up">
+                    <img src="https://i.ibb.co/pBR6Xq5Y/do-clean-minimalist-elegant-and-luxury-premium-business-logo-design-3.webp" alt="Freelancing" class="hero-img">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: HIGHLIGHTED FEATURES (Inserted between Hero and Marquee) -->
+    <section class="custom-highlight-section">
+        <div class="container">
+            <div class="highlight-grid">
+                <!-- Left Side: Text -->
+                <div class="highlight-text fade-up">
+                    <h2>Get modern, minimalist logo designs <span class="highlight">with unlimited revisions, full source files</span> and a premium brand identity you’ll be proud of.</h2>
+                    <p>I design modern, minimalist logos that reflect your brand’s identity and leave a lasting impression.</p>
+                </div>
+                <!-- Right Side: Two Cards -->
+                <div class="highlight-cards">
+                    <!-- Card 1 -->
+                    <div class="h-card fade-up">
+                        <i class="fa-solid fa-pen-nib"></i>
+                        <h4>Hand - Drawn<br>Original Art</h4>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="h-card fade-up" style="transition-delay: 0.1s;">
+                        <i class="fa-solid fa-arrows-rotate"></i>
+                        <h4>Unlimited <br>Revisions</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW: AUTO-ROTATING MARQUEE (Why Choose Me / High Intent Value) -->
+    <div class="marquee-section">
+        <!-- Content is duplicated for seamless infinite loop -->
+        <div class="marquee-wrapper">
+            <!-- Set 1 -->
+            <div class="marquee-item"><i class="fa-solid fa-check-circle"></i> Complete source files (AI, EPS, SVG, PDF, JPG, PNG). </div>
+            <div class="marquee-item"><i class="fa-solid fa-bolt"></i> High-end, print-ready 300 DPI designs. </div>
+            <div class="marquee-item"><i class="fa-solid fa-pen-nib"></i> Unlimited refinements for a flawless final logo. </div>
+            <div class="marquee-item"><i class="fa-solid fa-file-vector"></i> 100% original and scalable vector artwork. </div>
+            <div class="marquee-item"><i class="fa-solid fa-headset"></i> Fast, professional, and responsive communication. </div>
+            <div class="marquee-item"><i class="fa-solid fa-star"></i> Timeless and elegant branding crafted with precision. </div>
+            <!-- Set 2 (Duplicate for Loop) -->
+            <div class="marquee-item"><i class="fa-solid fa-check-circle"></i> Complete source files (AI, EPS, SVG, PDF, JPG, PNG). </div>
+            <div class="marquee-item"><i class="fa-solid fa-bolt"></i> High-end, print-ready 300 DPI designs. </div>
+            <div class="marquee-item"><i class="fa-solid fa-pen-nib"></i> Unlimited refinements for a flawless final logo. </div>
+            <div class="marquee-item"><i class="fa-solid fa-file-vector"></i> 100% original and scalable vector artwork. </div>
+            <div class="marquee-item"><i class="fa-solid fa-headset"></i> Fast, professional, and responsive communication. </div>
+            <div class="marquee-item"><i class="fa-solid fa-headset"></i> Timeless and elegant branding crafted with precision. </div>
+        </div>
+    </div>
+
+    <!-- NEW: HOW IT WORKS SECTION -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2>How It Works</h2>
+                <p>A simple, transparent process to create a logo that truly represents your brand.</p>
+            </div>
+            
+            <div class="steps-container">
+                <!-- Step 1 -->
+                <div class="step-card fade-up">
+                    <div class="step-number">1</div>
+                    <h3>Share Your Story</h3>
+                    <p> Tell me about your business, brand values, target audience, and any logo ideas or references you like. The more insight you share, the better I can translate your vision into design.</p>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-card fade-up" style="transition-delay: 0.2s;">
+                    <div class="step-number">2</div>
+                    <h3>Design & Refine</h3>
+                    <p> I’ll create initial logo concepts based on your brief. You can review them and request unlimited revisions—we’ll refine colors, fonts, and layout until everything feels just right.</p>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-card fade-up" style="transition-delay: 0.4s;">
+                    <div class="step-number">3</div>
+                    <h3>Finalize & Publish</h3>
+                    <p>Once approved, you’ll receive high-resolution logo files and full source files (AI, EPS, SVG, PDF, JPG, PNG). Your logo will be ready for web, print, and branding use.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE ME -->
+    <section class="section-padding" id="features">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2>Why Choose Me?</h2>
+                <p>Professional logo design focused on quality, clarity, and long-term brand value.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card fade-up">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Fast & Reliable</h3>
+                    <p>Receive your first logo concepts within a short turnaround, with clear communication and dependable timelines.</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Risk-Free Collaboration</h3>
+                    <p>Your satisfaction comes first. I refine and perfect your logo until it feels exactly right for your brand.</p>
+                </div>
+                <div class="feature-card fade-up">
+                    <div class="feature-icon">💰</div>
+                    <h3>Premium Quality & Originality</h3>
+                    <p>Clean, modern, and minimalist logos designed from scratch to elevate your brand identity.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRICING PACKAGES -->
+    <section class="section-padding" id="pricing" style="background: rgba(255,255,255,0.02);">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2>Service Packages</h2>
+                <p>Choose the plan that fits your needs.</p>
+            </div>
+            <div class="pricing-grid">
+                <!-- Basic -->
+                <div class="price-card fade-up">
+                    <div class="price-header">
+                        <h3>STARTER PACKAGE</h3>
+                        <div class="price">$25</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>1 Logo Concept + JPG and PNG File Formats + 3D Mockup</li>
+                        <li>4-day delivery</li>
+                        <li>3-Revisions</li>
+                        <li>3D mockup</li>
+                    </ul>
+                    <a href="https://go.fiverr.com/visit/?bta=891044&brand=fiverrcpa&utm_campaign=sophiag&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fsophia_gadh%252Fdo-clean-minimalist-elegant-and-luxury-premium-business-logo-design%253Fcontext_referrer%253Dsearch_gigs_with_recommendations_row_1%2526source%253Dmain_banner%2526ref_ctx_id%253D81e07ea7a68743d58be19a7e51dde85b%2526pckg_id%253D1%2526pos%253D7%2526context_type%253Dauto%2526funnel%253D81e07ea7a68743d58be19a7e51dde85b%2526seller_online%253Dtrue%2526imp_id%253Da41d2a3d-1264-450f-9a68-d31870fa4cb2" class="price-btn">Select Plan</a>
+                </div>
+                <!-- Standard -->
+                <div class="price-card popular fade-up">
+                    <div class="badge">Best Value</div>
+                    <div class="price-header">
+                        <h3>PRO PACKAGE</h3>
+                        <div class="price">$100</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>3 Premium Logo Concepts + JPG and PNG File Formats + 3D Mock up</li>
+                        <li>2-day delivery</li>
+                        <li>6-Revisions</li>
+                        <li>Source & Vector</li>
+                    </ul>
+                    <a href="https://go.fiverr.com/visit/?bta=891044&brand=fiverrcpa&utm_campaign=sophiag&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fsophia_gadh%252Fdo-clean-minimalist-elegant-and-luxury-premium-business-logo-design%253Fcontext_referrer%253Dsearch_gigs_with_recommendations_row_1%2526source%253Dmain_banner%2526ref_ctx_id%253D81e07ea7a68743d58be19a7e51dde85b%2526pckg_id%253D1%2526pos%253D7%2526context_type%253Dauto%2526funnel%253D81e07ea7a68743d58be19a7e51dde85b%2526seller_online%253Dtrue%2526imp_id%253Da41d2a3d-1264-450f-9a68-d31870fa4cb2" class="price-btn">Select Plan</a>
+                </div>
+                <!-- Premium -->
+                <div class="price-card fade-up">
+                    <div class="badge">Business Choice</div>
+                    <div class="price-header">
+                        <h3>VIP PACKAGE</h3>
+                        <div class="price">$300</div>
+                    </div>
+                    <ul class="features-list">
+                        <li>4 Premium Custom Logo concepts with all the files+ Social Media Kit + Stationery set + All files</li>
+                        <li>2-day delivery</li>
+                        <li>9-Revisions</li>
+                        <li>Include social media kit</li>
+                    </ul>
+                    <a href="https://go.fiverr.com/visit/?bta=891044&brand=fiverrcpa&utm_campaign=sophiag&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fsophia_gadh%252Fdo-clean-minimalist-elegant-and-luxury-premium-business-logo-design%253Fcontext_referrer%253Dsearch_gigs_with_recommendations_row_1%2526source%253Dmain_banner%2526ref_ctx_id%253D81e07ea7a68743d58be19a7e51dde85b%2526pckg_id%253D1%2526pos%253D7%2526context_type%253Dauto%2526funnel%253D81e07ea7a68743d58be19a7e51dde85b%2526seller_online%253Dtrue%2526imp_id%253Da41d2a3d-1264-450f-9a68-d31870fa4cb2" class="price-btn">Select Plan</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT REVIEWS -->
+    <section class="section-padding" id="reviews">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2>Client Reviews</h2>
+                <p>See what others are saying about our services.</p>
+            </div>
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card fade-up">
+                    <!-- SCREENSHOT ADDED HERE -->
+                    <img src="https://i.ibb.co/v66NW29g/ss1.jpg" class="review-screenshot" alt="Review Screenshot 1">
+                    
+                    <div class="stars">★★★★★</div>
+                    <p>"Sophia did an amazing job on my brand logo, she perfectly captured my vision with creativity and attention to detail! I’m so happy with the final result and truly appreciate her professional work and dedication."</p>
+                    <div class="user-info">
+                        <img src="https://i.ibb.co/39BFjkjD/ss1avatar.webp" class="user-img" alt="User">
+                        <div>
+                            <h4>maren8285</h4>
+                            <small>United States</small>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="review-card fade-up">
+                    <!-- SCREENSHOT ADDED HERE -->
+                    <img src="https://i.ibb.co/gZSHZW7c/ss2.jpg" class="review-screenshot" alt="Review Screenshot 2">
+                    
+                    <div class="stars">★★★★</div>
+                    <p>"Absolutely love my new logo, thank you! I was surprised to see additional options offered after I'd made my choice. Thank you for your professionalism through my name change and multiple edit requests. Very responsive, flexible, and professional. The final files are perfect. Fantastic."</p>
+                    <div class="user-info">
+                        <img src="https://i.ibb.co/S4qYpVwy/ss2avatar.webp" class="user-img" alt="User">
+                        <div>
+                            <h4>darastara</h4>
+                            <small>United States</small>
+                        </div>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="review-card fade-up">
+                    <!-- SCREENSHOT ADDED HERE -->
+                    <img src="https://i.ibb.co/7N4YSMX2/ss3.jpg" class="review-screenshot" alt="Review Screenshot 3">
+                    
+                    <div class="stars">★★★★★</div>
+                    <p>"I’m beyond excited about my new logo, she absolutely nailed the vision and delivered something even better than I imagined! So talented, responsive, and professional, I highly recommend her to anyone looking for outstanding design work!"</p>
+                    <div class="user-info">
+                        <img src="https://i.ibb.co/j9s1cBLD/ss3avatar.webp" class="user-img" alt="User">
+                        <div>
+                            <h4>den_shoot</h4>
+                            <small>United States</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6 IMAGES PORTFOLIO SECTION -->
+    <section class="section-padding" id="Portfolio">
+        <div class="container">
+            <div class="section-title fade-up">
+                <h2>My Recent Work</h2>
+                <p>See how I transform brand ideas into timeless visual identities-explore my latest logo designs for clients worldwide.</p>
+            </div>
+            
+            <div class="gigs-grid">
+               <!-- Image 1 -->
+                <div class="gig-card scroll-trigger">
+                    <img src="https://i.ibb.co/JjYSThmV/5-xajfmm.jpg" class="gig-img" alt="Gig">
+                    <div class="view-large-overlay">
+                        <a href="https://i.ibb.co/JjYSThmV/5-xajfmm.jpg" target="_blank">View Large</a>
+                    </div>
+                </div>
+                <!-- Image 2 -->
+                <div class="gig-card scroll-trigger">
+                    <img src="https://i.ibb.co/0jQbwLYy/do-clean-minimalist-elegant-and-luxury-premium-business-logo-design-4.webp" class="gig-img" alt="Gig">
+                    <div class="view-large-overlay">
+                        <a href="https://i.ibb.co/0jQbwLYy/do-clean-minimalist-elegant-and-luxury-premium-business-logo-design-4.webp" target="_blank">View Large</a>
+                    </div>
+                </div>
+                <!-- Image 3 -->
+                <div class="gig-card scroll-trigger">
+                    <img src="https://i.ibb.co/ynCdx7R5/do-clean-minimalist-elegant-and-luxury-premium-business-logo-design-2.webp" class="gig-img" alt="Gig">
+                    <div class="view-large-overlay">
+                        <a href="https://i.ibb.co/ynCdx7R5/do-clean-minimalist-elegant-and-luxury-premium-business-logo-design-2.webp" target="_blank">View Large</a>
+                    </div>
+                </div>
+                <!-- Image 4 -->
+                <div class="gig-card scroll-trigger">
+                    <img src="https://i.ibb.co/KpkhC9w0/do-clean-minimalist-elegant-and-luxury-premium-business-logo-design-5.webpp" class="gig-img" alt="Gig">
+                    <div class="view-large-overlay">
+                        <a href="https://i.ibb.co/KpkhC9w0/do-clean-minimalist-elegant-and-luxury-premium-business-logo-design-5.webp" target="_blank">View Large</a>
+                    </div>
+                </div>
+                <!-- Image 5 -->
+                <div class="gig-card scroll-trigger">
+                    <img src="https://i.ibb.co/dwzwS6q6/do-clean-minimalist-elegant-and-luxury-premium-business-logo-design-7.webp" class="gig-img" alt="Gig">
+                    <div class="view-large-overlay">
+                        <a href="https://i.ibb.co/dwzwS6q6/do-clean-minimalist-elegant-and-luxury-premium-business-logo-design-7.webp" target="_blank">View Large</a>
+                    </div>
+                </div>
+                <!-- Image 6 -->
+                <div class="gig-card scroll-trigger">
+                    <img src="https://i.ibb.co/1GL9qssp/do-clean-minimalist-elegant-and-luxury-premium-business-logo-design-1.webp" class="gig-img" alt="Gig">
+                    <div class="view-large-overlay">
+                        <a href="https://i.ibb.co/1GL9qssp/do-clean-minimalist-elegant-and-luxury-premium-business-logo-design-1.webp" target="_blank">View Large</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="section-padding" style="background: rgba(255,255,255,0.02);">
+        <div class="container" style="max-width: 800px;">
+            <div class="section-title fade-up">
+                <h2>FAQs</h2>
+            </div>
+            <div class="faq-item fade-up">
+                <details>
+                    <summary>1. What information do you need to start the logo design?</summary>
+                    <div class="faq-content">I’ll need your business name, industry, target audience, preferred style, colors (if any), and any reference logos you like. This helps me understand your vision clearly.</div>
+                </details>
+            </div>
+            <div class="faq-item fade-up">
+                <details>
+                    <summary>2. How many logo concepts will I receive?</summary>
+                    <div class="faq-content">You will receive initial logo concepts based on your brief. From there, I offer unlimited revisions to refine the selected concept until you are fully satisfied.</div>
+                </details>
+            </div>
+            <div class="faq-item fade-up">
+                <details>
+                    <summary>3. Do you offer unlimited revisions?</summary>
+                    <div class="faq-content">Yes. I provide unlimited revisions to ensure the final logo perfectly aligns with your brand vision and expectations.</div>
+                </details>
+            </div>
+            <div class="faq-item fade-up">
+                <details>
+                    <summary>4. What file formats will I receive?</summary>
+                    <div class="faq-content">You’ll receive high-resolution and source files including AI, EPS, SVG, PDF, JPG, and PNG, suitable for both print and digital use.</div>
+                </details>
+            </div>
+            <div class="faq-item fade-up">
+                <details>
+                    <summary>5. Will I own the rights to my logo?</summary>
+                    <div class="faq-content">Absolutely. Once the project is completed, you will have full ownership and usage rights for your logo.</div>
+                </details>
+            </div>
+            <div class="faq-item fade-up">
+                <details>
+                    <summary>6. How long does the logo design process take?</summary>
+                    <div class="faq-content">The initial concepts are usually delivered within a few days. Final delivery depends on revision rounds, but I always aim for a fast and smooth process.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer id="footer-cta">
+        <div class="container">
+            <div class="footer-cta fade-up">
+                <h2>START MY PROJECT</h2>
+                <p style="margin-bottom: 20px; color: #ccc;">I work with a limited number of clients each week to maintain quality. Let’s get started today.</p>
+                <a href="https://go.fiverr.com/visit/?bta=891044&brand=fiverrcpa&utm_campaign=sophiag&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fsophia_gadh%252Fdo-clean-minimalist-elegant-and-luxury-premium-business-logo-design%253Fcontext_referrer%253Dsearch_gigs_with_recommendations_row_1%2526source%253Dmain_banner%2526ref_ctx_id%253D81e07ea7a68743d58be19a7e51dde85b%2526pckg_id%253D1%2526pos%253D7%2526context_type%253Dauto%2526funnel%253D81e07ea7a68743d58be19a7e51dde85b%2526seller_online%253Dtrue%2526imp_id%253Da41d2a3d-1264-450f-9a68-d31870fa4cb2" target="_blank" class="cta-btn">Get The Best Deal</a>
+            </div>
+            <div class="copyright">
+                &copy; 2026 Sophia G All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- URGENCY POPUP NOTIFICATION -->
+    <div class="toast-container" id="promoToast">
+        <div class="toast">
+            <div class="toast-icon">🎁</div>
+            <!-- Affiliate link wrapper added here -->
+            <a href="https://go.fiverr.com/visit/?bta=891044&brand=fiverrcpa&utm_campaign=sophiag&landingPage=https%253A%252F%252Fwww.fiverr.com%252Fsophia_gadh%252Fdo-clean-minimalist-elegant-and-luxury-premium-business-logo-design%253Fcontext_referrer%253Dsearch_gigs_with_recommendations_row_1%2526source%253Dmain_banner%2526ref_ctx_id%253D81e07ea7a68743d58be19a7e51dde85b%2526pckg_id%253D1%2526pos%253D7%2526context_type%253Dauto%2526funnel%253D81e07ea7a68743d58be19a7e51dde85b%2526seller_online%253Dtrue%2526imp_id%253Da41d2a3d-1264-450f-9a68-d31870fa4cb2" target="_blank" class="toast-content">
+                <h4>Start Your Project</h4>
+                <p>Save up to 10% with Subscribe to Save</p>
+            </a>
+            <div class="close-toast" onclick="closeToast()">×</div>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        // Logic 1: For General Fade Up (Hero, Pricing, Reviews, etc)
+        const observerFade = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const hiddenElements = document.querySelectorAll('.fade-up');
+        hiddenElements.forEach((el) => observerFade.observe(el));
+
+        // Logic 2: For 6 Image Grid Animation
+        const observerGigs = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    // Staggered delay: index * 100ms (Wave effect)
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 100); 
+                    
+                    observerGigs.unobserve(entry.target); 
+                }
+            });
+        }, { threshold: 0.1 });
+
+        const gigElements = document.querySelectorAll('.scroll-trigger');
+        gigElements.forEach((el) => observerGigs.observe(el));
+
+        // Logic 3: Popup Notification
+        // Show popup after 4 seconds
+        setTimeout(() => {
+            document.getElementById('promoToast').classList.add('show');
+        }, 4000);
+
+        function closeToast() {
+            document.getElementById('promoToast').classList.remove('show');
+        }
+    </script>
+</body>
+</html>
